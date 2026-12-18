@@ -101,10 +101,12 @@ function shareCurrentProject() {
   copyToClipboard(shareUrl)
     .then(() => {
       if (shareBtnText) shareBtnText.innerText = "Copied!";
-      window.ot?.toast("Link copied to clipboard!", "Copied", {
+      const toastEl = window.ot?.toast("Link copied to clipboard!", "Copied", {
         variant: "success",
         duration: 2000,
       });
+      toastEl?.setAttribute("data-theme", "dark");
+      toastEl?.closest(".toast-container")?.setAttribute("data-theme", "dark");
       setTimeout(() => {
         if (shareBtnText) shareBtnText.innerText = "Share Project";
       }, 2000);
