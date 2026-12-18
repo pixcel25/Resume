@@ -10,14 +10,10 @@ function renderProjectCards() {
     card.className = "col-6 card";
     card.setAttribute("data-theme", "dark");
 
-    const mediaMarkup = project.emoji
-      ? `<div class="project-emoji" role="img" aria-label="${project.title}">${project.emoji}</div>`
-      : `<img src="src/images/projects/${project.image}" alt="${project.title}" loading="lazy" decoding="async" class="w-100" />`;
-
     card.innerHTML = `
       <div class="row items-center">
         <div class="col-5">
-          ${mediaMarkup}
+          <div class="project-emoji" role="img" aria-label="${project.title}">${project.emoji}</div>
         </div>
         <div class="col-7">
           <h3>${project.title}</h3>

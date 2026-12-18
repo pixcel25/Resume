@@ -30,7 +30,7 @@ export const Projects = [
       "full CRUD operations via Django REST framework API",
     ],
     techStack: ["TypeScript", "Vite", "Leaflet", "Django REST", "SQLite"],
-    image: "Spots.webp",
+    emoji: "📍",
   },
 
   {
@@ -47,7 +47,7 @@ export const Projects = [
       "CleanUI",
     ],
     techStack: ["HTML", "CSS"],
-    image: "church-website.webp",
+    emoji: "⛪",
   },
 
   {
@@ -64,7 +64,7 @@ export const Projects = [
       "stores notes in local storage",
     ],
     techStack: ["HTML", "CSS", "JavaScript"],
-    image: "note-maker.webp",
+    emoji: "📝",
   },
 
   {
@@ -81,7 +81,7 @@ export const Projects = [
       "Simple styling",
     ],
     techStack: ["HTML", "CSS", "JavaScript", "Django REST"],
-    image: "todo.webp",
+    emoji: "✅",
   },
 
   {
@@ -97,7 +97,7 @@ export const Projects = [
       "responds to simple greetings",
     ],
     techStack: ["React", "JavaScript", "Vite", "CSS"],
-    image: "Pasted image.webp",
+    emoji: "💬",
   },
 
   {
@@ -113,7 +113,7 @@ export const Projects = [
       "calculates shipping, tax, and order totals",
     ],
     techStack: ["React", "JavaScript", "Vite", "Express + Sequelize"],
-    image: "quickCommerce.webp",
+    emoji: "🛒",
   },
 
   {
@@ -129,7 +129,7 @@ export const Projects = [
       "prints invoices or saves them as PDFs",
     ],
     techStack: ["HTML", "CSS", "JavaScript", "Django REST", "SQLite"],
-    image: "billmaker.webp",
+    emoji: "🧾",
   },
 
   {
@@ -146,7 +146,7 @@ export const Projects = [
       "downloads the finished tweet as a PNG",
     ],
     techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "html-to-image"],
-    image: "fakeTweet.webp",
+    emoji: "🐦",
   },
 ];
 
