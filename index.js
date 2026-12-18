@@ -1,25 +1,29 @@
 import { Projects } from "./data.js";
 
-// ✅ Auto-generates project cards from the Projects array
+// Auto-generates project cards from the Projects array using Oat UI grid and card classes
 function renderProjectCards() {
   const projectBox = document.querySelector(".project-box");
-  projectBox.innerHTML = ""; // Clear existing hardcoded cards
+  projectBox.innerHTML = "";
 
   Projects.forEach((project) => {
-    const card = document.createElement("div");
-    card.className = "card project-card";
+    const card = document.createElement("article");
+    card.className = "col-6 card";
     card.setAttribute("data-theme", "dark");
 
+    const mediaMarkup = project.emoji
+      ? `<div class="project-emoji" role="img" aria-label="${project.title}">${project.emoji}</div>`
+      : `<img src="src/images/projects/${project.image}" alt="${project.title}" loading="lazy" decoding="async" class="w-100" />`;
+
     card.innerHTML = `
-      <div class="img-div">
-        <img src="src/images/projects/${project.image}" alt="${project.title}" loading="lazy" decoding="async" />
-      </div>
-      <div class="detail">
-        <h3 class="project-title">${project.title}</h3>
-         <p class="project-detail">
-           ${project.summary}
-           ${project.githubLink ? `<br /><br /><a href="${project.githubLink}" target="_blank" rel="noreferrer">Check it out here</a>` : ""}
-         </p>
+      <div class="row items-center">
+        <div class="col-5">
+          ${mediaMarkup}
+        </div>
+        <div class="col-7">
+          <h3>${project.title}</h3>
+          <p class="text-light">${project.summary}</p>
+          ${project.githubLink ? `<a class="button outline small" href="${project.githubLink}" target="_blank" rel="noreferrer">Check it out here</a>` : ""}
+        </div>
       </div>
     `;
 
@@ -36,7 +40,7 @@ const videoEl = document.getElementById("video");
 const descriptionEl = document.getElementById("description");
 const featuresEl = document.getElementById("features");
 const techStackEl = document.getElementById("techStack");
-const navLinks = document.querySelectorAll(".project-nav-list a");
+const navButtons = document.querySelectorAll(".project-nav-list button");
 
 function renderList(listEl, items) {
   listEl.replaceChildren(
@@ -54,8 +58,10 @@ function viewProject(id, updateUrl = true) {
 
   const project = Projects[id - 1];
 
-  navLinks.forEach((item, index) => {
-    item.classList.toggle("active", index === id - 1);
+  navButtons.forEach((button, index) => {
+    const isActive = index === id - 1;
+    button.classList.toggle("outline", !isActive);
+    button.setAttribute("aria-pressed", String(isActive));
   });
 
   titleEl.innerText = project.title;
@@ -72,7 +78,6 @@ function viewProject(id, updateUrl = true) {
 
 function shareCurrentProject() {
   const shareUrl = `${window.location.origin}${window.location.pathname}?project=${currentProjectId}#view-engine`;
-  const shareToast = document.getElementById("shareToast");
   const shareBtnText = document.getElementById("shareBtnText");
 
   const copyToClipboard = (text) => {
@@ -96,10 +101,12 @@ function shareCurrentProject() {
   copyToClipboard(shareUrl)
     .then(() => {
       if (shareBtnText) shareBtnText.innerText = "Copied!";
-      if (shareToast) shareToast.classList.add("show");
+      window.ot?.toast("Link copied to clipboard!", "Copied", {
+        variant: "success",
+        duration: 2000,
+      });
       setTimeout(() => {
         if (shareBtnText) shareBtnText.innerText = "Share Project";
-        if (shareToast) shareToast.classList.remove("show");
       }, 2000);
     })
     .catch((err) => {

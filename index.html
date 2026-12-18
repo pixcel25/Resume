@@ -5,140 +5,198 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>RESUME</title>
         <link rel="stylesheet" href="./oat.min.css" />
-        <link rel="stylesheet" href="style.css" />
+        <style>
+            body {
+                --background: rgb(164, 163, 163);
+            }
+
+            .project-box {
+                grid-auto-rows: 1fr;
+            }
+
+            .project-box .card {
+                display: flex;
+                align-items: center;
+            }
+
+            .project-box img,
+            .project-box .project-emoji {
+                width: 100%;
+                aspect-ratio: 1 / 1;
+                border-radius: var(--radius-medium);
+            }
+
+            .project-box img {
+                object-fit: cover;
+            }
+
+            .project-box .project-emoji {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: var(--muted);
+                font-size: clamp(3rem, 7vw, 4.5rem);
+                line-height: 1;
+                user-select: none;
+            }
+        </style>
     </head>
     <body>
-        <h1 class="main">Rylan's Website</h1>
+        <main class="container">
+            <header class="text-center mt-6 mb-6">
+                <h1>Rylan's Website</h1>
+                <nav class="hstack justify-center gap-4 mt-4" aria-label="Primary">
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#view-engine">View Engine</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#connect">Connect</a>
+                </nav>
+            </header>
 
-        <nav>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#view-engine">View Engine</a>
-            <a href="#faq">FAQ</a>
-            <a href="#connect">Connect</a>
-        </nav>
+            <section id="skills" class="mt-6 mb-6">
+                <h2 class="text-center mb-4">Skills</h2>
+                <div class="row" id="grid-box"></div>
+            </section>
 
-        <h2 class="main" id="skills">Skills</h2>
-        <div class="grid-box" id="grid-box"></div>
+            <section id="projects" class="mt-6 mb-6">
+                <h2 class="text-center mb-4">Projects</h2>
+                <div class="row project-box"></div>
+            </section>
 
-        <h2 class="main" id="projects">Projects</h2>
-
-        <div class="project-box"></div>
-
-        <h2 class="main" id="view-engine">View Engine</h2>
-        <div class="project-view-box">
-            <div class="project-nav-list">
-                <a class="" data-theme="dark" onclick="viewProject(1)"
-                    >Spots</a
-                >
-                <a class="" data-theme="dark" onclick="viewProject(2)"
-                    >Church Website</a
-                >
-                <a class="" data-theme="dark" onclick="viewProject(3)"
-                    >Note Maker</a
-                >
-                <a class="" data-theme="dark" onclick="viewProject(4)"
-                    >To-DO (REST)</a
-                >
-                <a class="" data-theme="dark" onclick="viewProject(5)"
-                    >Chatbot</a
-                >
-                <a class="" data-theme="dark" onclick="viewProject(6)"
-                    >Quick Commerce</a
-                >
-                <a class="" data-theme="dark" onclick="viewProject(7)"
-                    >Bill Maker</a
-                >
-                <a class="" data-theme="dark" onclick="viewProject(8)"
-                    >Fake Tweet Generator</a
-                >
-            </div>
-
-            <div class="project-viewer card" data-theme="dark">
-                <h2 id="title">Project name</h2>
-                <div class="video-div">
-                    <video controls id="video">
-                        <source
-                            src="./src/vids/Spots.webm"
-                            type="video/webm"
-                        />
-                    </video>
-                </div>
-                <div class="description-div">
-                    <div class="Description">
-                        <h4>Description</h4>
-                        <p id="description"></p>
-                    </div>
-                    <hr />
-                    <div class="feature-stack-div">
-                        <div class="features">
-                            <h4>Features</h4>
-                            <ul id="features"></ul>
-                        </div>
-                        <div class="tech-stack">
-                            <h4>Tech Stack</h4>
-                            <ul id="techStack"></ul>
+            <section id="view-engine" class="mt-6 mb-6">
+                <h2 class="text-center mb-4">View Engine</h2>
+                <div class="row">
+                    <div class="col-3">
+                        <div class="card vstack gap-2 project-nav-list" data-theme="dark">
+                            <button type="button" class="outline w-100" onclick="viewProject(1)">
+                                Harness
+                            </button>
+                            <button type="button" class="outline w-100" onclick="viewProject(2)">
+                                Spots
+                            </button>
+                            <button type="button" class="outline w-100" onclick="viewProject(3)">
+                                Church Website
+                            </button>
+                            <button type="button" class="outline w-100" onclick="viewProject(4)">
+                                Note Maker
+                            </button>
+                            <button type="button" class="outline w-100" onclick="viewProject(5)">
+                                To-DO (REST)
+                            </button>
+                            <button type="button" class="outline w-100" onclick="viewProject(6)">
+                                Chatbot
+                            </button>
+                            <button type="button" class="outline w-100" onclick="viewProject(7)">
+                                Quick Commerce
+                            </button>
+                            <button type="button" class="outline w-100" onclick="viewProject(8)">
+                                Bill Maker
+                            </button>
+                            <button type="button" class="outline w-100" onclick="viewProject(9)">
+                                Fake Tweet Generator
+                            </button>
                         </div>
                     </div>
+
+                    <article class="col-9 card project-viewer" data-theme="dark">
+                        <h3 id="title" class="mb-4">Project name</h3>
+                        <video controls id="video" class="w-100 mb-4">
+                            <source
+                                src="./src/vids/harness.webm"
+                                type="video/webm"
+                            />
+                        </video>
+                        <div class="mb-4">
+                            <h4>Description</h4>
+                            <p id="description" class="text-light"></p>
+                        </div>
+                        <hr />
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <h4>Features</h4>
+                                <ul id="features"></ul>
+                            </div>
+                            <div class="col-6">
+                                <h4>Tech Stack</h4>
+                                <ul id="techStack"></ul>
+                            </div>
+                        </div>
+                        <div class="text-right mt-4">
+                            <button
+                                type="button"
+                                id="shareBtn"
+                                onclick="shareCurrentProject()"
+                                title="Share this project"
+                            >
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                    <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L7.05 10.01c-.54-.5-1.25-.81-2.05-.81-1.66 0-3 1.34-3 3s1.34 3 3 3c.8 0 1.51-.31 2.05-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+                                </svg>
+                                <span id="shareBtnText">Share Project</span>
+                            </button>
+                        </div>
+                    </article>
                 </div>
+            </section>
 
-                <div class="share-div">
-                    <span id="shareToast" class="share-toast">Link copied to clipboard!</span>
-                    <button id="shareBtn" class="share-btn" onclick="shareCurrentProject()" title="Share this project">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L7.05 10.01c-.54-.5-1.25-.81-2.05-.81-1.66 0-3 1.34-3 3s1.34 3 3 3c.8 0 1.51-.31 2.05-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
-                        </svg>
-                        <span id="shareBtnText">Share Project</span>
-                    </button>
+            <section id="faq" class="mt-6 mb-6">
+                <h2 class="text-center mb-4">FAQ</h2>
+                <div class="card" data-theme="dark">
+                    <details>
+                        <summary>Who is Rylan?</summary>
+                        <p class="text-light">
+                            Rylan is a programer. if the code works he likes to code. If
+                            it doesn't he rethinks life choices.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where can I find him?</summary>
+                        <p class="text-light">
+                            Rylan cannot be found on earth. But you can email him at
+                            @rylanfranco251006@gmail.com
+                        </p>
+                    </details>
+                    <details>
+                        <summary>what was used to develop the website?</summary>
+                        <p class="text-light">HTML, CSS, JavaScript &amp; OAT a lightweight UI library</p>
+                    </details>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <h2 class="main" id="faq">FAQ</h2>
-        <div class="faq-box" data-theme="dark">
-            <details>
-                <summary>Who is Rylan?</summary>
-                <p>
-                    Rylan is a programer. if the code works he likes to code. If
-                    it doesn't he rethinks life choices.
-                </p>
-            </details>
-            <details>
-                <summary>Where can I find him?</summary>
-                <p>
-                    Rylan cannot be found on earth. But you can email him at
-                    @rylanfranco251006@gmail.com
-                </p>
-            </details>
-            <details>
-                <summary>what was used to develop the website?</summary>
-                <p>HTML, CSS, JavaScript & OAT a lightweight UI library</p>
-            </details>
-        </div>
+            <section id="connect" class="mt-6 mb-6" aria-labelledby="connect-title">
+                <h2 class="text-center mb-4" id="connect-title">Connect</h2>
+                <div class="row">
+                    <div class="col-3">
+                        <a class="button w-100" data-theme="dark" data-variant="secondary" href="https://github.com/pixcel25" target="_blank" rel="noreferrer" aria-label="Rylan on GitHub">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 7.01c.85 0 1.7.11 2.49.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .26.18.57.69.47A10 10 0 0 0 12 2Z"/></svg>
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                    <div class="col-3">
+                        <a class="button w-100" data-theme="dark" data-variant="secondary" href="https://codeberg.org/pixcel25" target="_blank" rel="noreferrer" aria-label="Rylan on Codeberg">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12.003 12.003 0 0 0 24 12.75 11.977 11.977 0 0 0 11.999.747zm3.654 19.104.182.65h5.326c.173-.204.353-.433.513-.65zm.385 1.377.18.65h3.563c.233-.198.485-.428.712-.65zm.383 1.377.182.648h1.203c.356-.204.685-.412 1.042-.648z"/></svg>
+                            <span>Codeberg</span>
+                        </a>
+                    </div>
+                    <div class="col-3">
+                        <a class="button w-100" data-theme="dark" data-variant="secondary" href="https://www.linkedin.com/in/rylan-franco/" target="_blank" rel="noreferrer" aria-label="Rylan on LinkedIn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5H3.2V21h3.3V8.5ZM4.85 3A1.92 1.92 0 1 0 4.85 6.84 1.92 1.92 0 0 0 4.85 3ZM21 13.84c0-3.77-2.01-5.52-4.7-5.52-2.17 0-3.14 1.2-3.68 2.04V8.5H9.3V21h3.32v-6.19c0-1.63.31-3.2 2.32-3.2 1.98 0 2 1.86 2 3.31V21H21v-7.16Z"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                    <div class="col-3">
+                        <a class="button w-100" data-theme="dark" data-variant="secondary" href="mailto:rylanfranco251006@gmail.com" aria-label="Email Rylan">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 3v.51l9 5.62 9-5.62V8l-9 5.62L3 8Z"/></svg>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
 
-        <section class="connect-section" id="connect" aria-labelledby="connect-title">
-            <h2 class="main" id="connect-title">Connect</h2>
-            <div class="social-links">
-                <a class="social-link" href="https://github.com/pixcel25" target="_blank" rel="noreferrer" aria-label="Rylan on GitHub">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 7.01c.85 0 1.7.11 2.49.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .26.18.57.69.47A10 10 0 0 0 12 2Z"/></svg>
-                    <span>GitHub</span>
-                </a>
-                <a class="social-link" href="https://codeberg.org/pixcel25" target="_blank" rel="noreferrer" aria-label="Rylan on Codeberg">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.999.747A11.974 11.974 0 0 0 0 12.75c0 2.254.635 4.465 1.833 6.376L11.837 6.19c.072-.092.251-.092.323 0l4.178 5.402h-2.992l.065.239h3.113l.882 1.138h-3.674l.103.374h3.86l.777 1.003h-4.358l.135.483h4.593l.695.894h-5.038l.165.589h5.326l.609.785h-5.717l.182.65h6.038l.562.727h-6.397l.183.65h6.717A12.003 12.003 0 0 0 24 12.75 11.977 11.977 0 0 0 11.999.747zm3.654 19.104.182.65h5.326c.173-.204.353-.433.513-.65zm.385 1.377.18.65h3.563c.233-.198.485-.428.712-.65zm.383 1.377.182.648h1.203c.356-.204.685-.412 1.042-.648z"/></svg>
-                    <span>Codeberg</span>
-                </a>
-                <a class="social-link" href="https://www.linkedin.com/in/rylan-franco/" target="_blank" rel="noreferrer" aria-label="Rylan on LinkedIn">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5H3.2V21h3.3V8.5ZM4.85 3A1.92 1.92 0 1 0 4.85 6.84 1.92 1.92 0 0 0 4.85 3ZM21 13.84c0-3.77-2.01-5.52-4.7-5.52-2.17 0-3.14 1.2-3.68 2.04V8.5H9.3V21h3.32v-6.19c0-1.63.31-3.2 2.32-3.2 1.98 0 2 1.86 2 3.31V21H21v-7.16Z"/></svg>
-                    <span>LinkedIn</span>
-                </a>
-                <a class="social-link" href="mailto:rylanfranco251006@gmail.com" aria-label="Email Rylan">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 3v.51l9 5.62 9-5.62V8l-9 5.62L3 8Z"/></svg>
-                    <span>Email</span>
-                </a>
-            </div>
-        </section>
-
-        <span>last updated on 27 September 2026</span>
+            <footer class="text-center mt-6 mb-6">
+                <small>last updated on 27 September 2026</small>
+            </footer>
+        </main>
 
         <!-- ✅ type="module" allows import/export to work -->
         <script type="module" src="index.js"></script>

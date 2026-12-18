@@ -1,5 +1,22 @@
 export const Projects = [
   {
+    title: "Harness",
+    summary: "A minimal step-by-step coding agent powered by Groq",
+    githubLink: "https://codeberg.org/pixcel25/Harness",
+    video: "harness.webm",
+    description:
+      "A minimal coding agent that plans step-by-step, optionally runs shell commands via run_command, and returns a final answer. Powered by Groq (openai/gpt-oss-120b) using JSON mode so each start, plan, tool, observe, and result step stays structured in an interactive terminal REPL.",
+    features: [
+      "plans step-by-step across start, plan, tool, observe, and result stages",
+      "executes shell commands via run_command and feeds exit codes back to the loop",
+      "uses Groq JSON mode (openai/gpt-oss-120b) with defensive JSON parsing",
+      "runs an interactive terminal REPL for multi-turn prompts",
+    ],
+    techStack: ["Python 3.12+", "Groq", "openai/gpt-oss-120b", "dotenv", "uv"],
+    emoji: "🤖",
+  },
+
+  {
     title: "Spots",
     summary: "An interactive map application to pin and track favorite locations",
     githubLink: "https://github.com/pixcel25/Spots",
@@ -162,13 +179,14 @@ export const Projects = [
 
   skills.forEach((skill) => {
     const card = document.createElement("div");
-    card.className = "card box";
+    card.className = "col-4 card text-center";
     card.setAttribute("data-theme", "dark");
 
     const heading = document.createElement("h3");
     heading.textContent = skill.title;
 
     const paragraph = document.createElement("p");
+    paragraph.className = "text-light";
     paragraph.textContent = skill.description;
 
     card.appendChild(heading);
