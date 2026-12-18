@@ -7,7 +7,7 @@ function renderProjectCards() {
 
   Projects.forEach((project) => {
     const card = document.createElement("article");
-    card.className = "col-6 card";
+    card.className = "col-4 card";
     card.setAttribute("data-theme", "dark");
 
     card.innerHTML = `
