@@ -33,6 +33,7 @@ let currentProjectId = 1;
 
 const titleEl = document.getElementById("title");
 const videoEl = document.getElementById("video");
+const videoPlaceholderEl = document.getElementById("videoPlaceholder");
 const descriptionEl = document.getElementById("description");
 const featuresEl = document.getElementById("features");
 const techStackEl = document.getElementById("techStack");
@@ -61,7 +62,17 @@ function viewProject(id, updateUrl = true) {
   });
 
   titleEl.innerText = project.title;
-  videoEl.src = `./src/vids/${project.video}`;
+  if (project.video) {
+    videoEl.src = `./src/vids/${project.video}`;
+    videoEl.hidden = false;
+    videoPlaceholderEl.hidden = true;
+  } else {
+    videoEl.pause();
+    videoEl.removeAttribute("src");
+    videoEl.load();
+    videoEl.hidden = true;
+    videoPlaceholderEl.hidden = false;
+  }
   descriptionEl.innerText = project.description;
   renderList(featuresEl, project.features);
   renderList(techStackEl, project.techStack);

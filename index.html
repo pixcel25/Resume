@@ -219,17 +219,18 @@
                             <button type="button" class="outline w-100" onclick="viewProject(9)">
                                 Fake Tweet Generator
                             </button>
+                            <button type="button" class="outline w-100" onclick="viewProject(10)">
+                                Terminal Gambler
+                            </button>
                         </div>
                     </div>
 
                     <article class="col-9 card project-viewer" data-theme="dark">
                         <h3 id="title" class="mb-4">Project name</h3>
-                        <video controls id="video" class="w-100 mb-4">
-                            <source
-                                src="./src/vids/harness.webm"
-                                type="video/webm"
-                            />
-                        </video>
+                        <video controls id="video" class="w-100 mb-4" hidden></video>
+                        <p id="videoPlaceholder" class="text-light mb-4" hidden>
+                            Video coming soon.
+                        </p>
                         <div class="mb-4">
                             <h4>Description</h4>
                             <p id="description" class="text-light"></p>

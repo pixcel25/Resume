@@ -148,6 +148,23 @@ export const Projects = [
     techStack: ["React", "TypeScript", "Vite", "Tailwind CSS", "html-to-image"],
     emoji: "🐦",
   },
+
+  {
+    title: "Terminal Gambler",
+    summary: "A terminal betting game with a ticket shop and persistent scoreboard",
+    githubLink: "https://codeberg.org/pixcel25/terminal-gambler",
+    video: "terminal-gambler.webm",
+    description:
+      "A Rich-powered command-line betting game written in Python. Players start with coins and tickets, place bets, buy more tickets, try for lottery jackpots, and save high scores to a persistent SQLite scoreboard.",
+    features: [
+      "places coin bets using tickets",
+      "buys tickets from an in-game shop",
+      "offers a lottery jackpot on each round",
+      "stores and displays the top five scores with SQLite",
+    ],
+    techStack: ["Python 3.12+", "Typer", "Rich", "SQLite"],
+    emoji: "🎰",
+  },
 ];
 
 (function () {
