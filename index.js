@@ -131,10 +131,19 @@ window.shareCurrentProject = shareCurrentProject;
 const params = new URLSearchParams(window.location.search);
 const projectParam = params.get("project");
 let initialId = 1;
+let hasValidProjectParam = false;
 if (projectParam) {
   const parsed = parseInt(projectParam, 10);
   if (!isNaN(parsed) && parsed >= 1 && parsed <= Projects.length) {
     initialId = parsed;
+    hasValidProjectParam = true;
   }
 }
 viewProject(initialId, false);
+
+if (hasValidProjectParam && window.location.hash === "#view-engine") {
+  const projectViewer = document.getElementById("view-engine");
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => projectViewer.scrollIntoView({ block: "start" }));
+  });
+}
