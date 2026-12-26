@@ -169,27 +169,42 @@ export const Projects = [
 
 (function () {
   const skills = [
-    { title: "HTML & CSS", description: "Build and style websites" },
-    { title: "Javascript", description: "Programming Language" },
-    { title: "Git", description: "Version Control System" },
-    { title: "Django", description: "Python web framework for Backend" },
-    { title: "C", description: "Programming Language" },
-    { title: "C++", description: "Programming Language" },
-    { title: "Python", description: "Programming Language" },
+    {
+      title: "AI Agents",
+      description: "Build AI agents that plan, use tools, and complete tasks",
+    },
     {
       title: "Bootstrap",
       description: "CSS framework with pre-built components",
     },
-    { title: "SQL Lite", description: "Lightweight database for storing data" },
+    { title: "C", description: "Programming Language" },
+    { title: "C++", description: "Programming Language" },
+    { title: "Deployment", description: "Deploy and maintain web applications" },
+    {
+      title: "Django REST Framework",
+      description: "Toolkit for building REST APIs with Django",
+    },
     { title: "Figma", description: "Design tool for UI/UX mockups" },
-    { title: "TypeScript", description: "Typed superset of JavaScript" },
+    { title: "Git", description: "Version Control System" },
+    { title: "HTML & CSS", description: "Build and style websites" },
+    { title: "Java", description: "Programming Language" },
+    { title: "Javascript", description: "Programming Language" },
+    {
+      title: "LLM API Integration",
+      description: "Integrate and work with large language model APIs",
+    },
+    { title: "MongoDB", description: "NoSQL database for storing document data" },
+    { title: "Python", description: "Programming Language" },
     {
       title: "React",
       description: "JavaScript library for building user interfaces",
     },
-    { title: "Java", description: "Programming Language" },
+    { title: "REST API Design", description: "Design and build maintainable REST APIs" },
     { title: "SQL", description: "Language to manage and query databases." },
-    { title: "MongoDB", description: "NoSQL database for storing document data" },
+    { title: "SQL Lite", description: "Lightweight database for storing data" },
+    { title: "Tailwind CSS", description: "Utility-first CSS framework for responsive interfaces" },
+    { title: "Typer", description: "Python library for building command-line interfaces" },
+    { title: "TypeScript", description: "Typed superset of JavaScript" },
   ];
 
   const container = document.getElementById("grid-box");
